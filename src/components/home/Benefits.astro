@@ -29,7 +29,7 @@ const b = t.home.benefits;
       <!-- Left: image card + intro text -->
       <div class="flex flex-col sm:flex-row lg:flex-col items-start gap-6 min-w-0" data-reveal style="--delay:80ms">
         <figure class="-rotate-2 overflow-hidden rounded-2xl shadow-xl w-full max-w-[18rem] sm:w-52 sm:shrink-0 lg:w-[18rem] bg-white">
-          <Image src={patio} alt={b.cardBnBAlt} width={700} height={525} widths={[320, 480, 700]} sizes="(min-width: 1024px) 18rem, (min-width: 640px) 14rem, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover" />
+          <Image src={patio} alt={b.cardBnBAlt} width={700} height={525} widths={[320, 480, 700]} sizes="(min-width: 1024px) 18rem, (min-width: 640px) 14rem, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-4/3 object-cover" />
           <figcaption class="px-4 py-2.5 border-t border-stone-100">
             <p class="text-[0.7rem] font-semibold uppercase tracking-widest text-stone-600">{b.cardBnB}</p>
           </figcaption>
@@ -38,7 +38,7 @@ const b = t.home.benefits;
       </div>
 
       <!-- Center: headline -->
-      <div class="text-center lg:px-10 order-first lg:order-none min-w-0" data-reveal style="--delay:160ms">
+      <div class="text-center lg:px-10 order-first lg:order-0 min-w-0" data-reveal style="--delay:160ms">
         <h2
           class="font-heading font-light text-stone-800 leading-[1.08] text-balance lg:whitespace-nowrap"
           style="font-size: clamp(2.25rem, 5.5vw, 5.2rem)"
@@ -50,13 +50,13 @@ const b = t.home.benefits;
 
       <!-- Right: two staggered image cards -->
       <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-end lg:items-end gap-5 min-w-0" data-reveal style="--delay:240ms">
-        <figure class="relative rotate-2 overflow-hidden rounded-2xl shadow-xl w-full max-w-[16rem] sm:w-52 sm:shrink-0 lg:w-[14rem]">
-          <Image src={cocina2} alt={b.tagBreakfastAlt} width={700} height={525} widths={[320, 480, 700]} sizes="(min-width: 1024px) 14rem, (min-width: 640px) 13rem, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover" />
+        <figure class="relative rotate-2 overflow-hidden rounded-2xl shadow-xl w-full max-w-64 sm:w-52 sm:shrink-0 lg:w-56">
+          <Image src={cocina2} alt={b.tagBreakfastAlt} width={700} height={525} widths={[320, 480, 700]} sizes="(min-width: 1024px) 14rem, (min-width: 640px) 13rem, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-4/3 object-cover" />
           <figcaption class="absolute bottom-2.5 left-2.5 text-[0.6rem] uppercase tracking-widest bg-white/90 backdrop-blur-xs text-stone-700 px-3 py-1 rounded-full font-semibold">
             {b.tagBreakfast}
           </figcaption>
         </figure>
-        <figure class="relative -rotate-1 overflow-hidden rounded-2xl shadow-md w-full max-w-[12rem] sm:w-40 sm:shrink-0 lg:w-[11rem] lg:-mt-8">
+        <figure class="relative -rotate-1 overflow-hidden rounded-2xl shadow-md w-full max-w-48 sm:w-40 sm:shrink-0 lg:w-44 lg:-mt-8">
           <Image src={patio2} alt={b.tagPetAlt} width={600} height={600} widths={[240, 400, 600]} sizes="(min-width: 640px) 11rem, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-square object-cover" />
           <figcaption class="absolute bottom-2.5 left-2.5 text-[0.6rem] uppercase tracking-widest bg-white/90 backdrop-blur-xs text-stone-700 px-3 py-1 rounded-full font-semibold">
             {b.tagPet}
@@ -69,7 +69,7 @@ const b = t.home.benefits;
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 items-center">
       <figure class="-rotate-1" data-reveal style="--delay:300ms">
         <div class="overflow-hidden rounded-2xl shadow-lg">
-          <Image src={sala2} alt={b.captionSalaAlt} width={800} height={600} widths={[400, 640, 800]} sizes="(min-width: 640px) 30vw, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover" />
+          <Image src={sala2} alt={b.captionSalaAlt} width={800} height={600} widths={[400, 640, 800]} sizes="(min-width: 640px) 30vw, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-4/3 object-cover" />
         </div>
         <figcaption class="mt-3 text-[0.7rem] uppercase tracking-widest text-stone-600">{b.captionSala}</figcaption>
       </figure>
@@ -81,7 +81,7 @@ const b = t.home.benefits;
 
       <figure class="rotate-1" data-reveal style="--delay:420ms">
         <div class="overflow-hidden rounded-2xl shadow-lg">
-          <Image src={maloca} alt={b.captionMalocaAlt} width={800} height={600} widths={[400, 640, 800]} sizes="(min-width: 640px) 30vw, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover" />
+          <Image src={maloca} alt={b.captionMalocaAlt} width={800} height={600} widths={[400, 640, 800]} sizes="(min-width: 640px) 30vw, 100vw" fit="cover" quality={68} format="webp" loading="lazy" decoding="async" class="w-full aspect-4/3 object-cover" />
         </div>
         <figcaption class="mt-3 text-[0.7rem] uppercase tracking-widest text-stone-600">{b.captionMaloca}</figcaption>
       </figure>

@@ -81,7 +81,7 @@ const icons: Record<number, string> = {
       <!-- Photos -->
       <div class="grid grid-cols-2 gap-3 sm:gap-4" data-reveal="right" style="--delay:120ms">
         {photos.map((p) => (
-          <figure class={`${p.main ? 'col-span-2 aspect-[16/10]' : 'aspect-square'} overflow-hidden rounded-3xl bg-stone-100 shadow-lg`}>
+          <figure class={`${p.main ? 'col-span-2 aspect-16/10' : 'aspect-square'} overflow-hidden rounded-3xl bg-stone-100 shadow-lg`}>
             <Image
               src={p.src}
               alt={p.alt}

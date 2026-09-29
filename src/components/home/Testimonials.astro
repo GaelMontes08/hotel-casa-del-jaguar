@@ -20,7 +20,7 @@ const gallery = [room, patio, sala, maloca].map((src, i) => ({ src, alt: tm.gall
 ---
 
 <section id={SECTION_IDS[locale].reviews} class="relative overflow-hidden bg-[#0d1410] scroll-mt-20">
-  <div class="grid lg:grid-cols-[42%_58%] min-h-[640px] lg:min-h-[760px]">
+  <div class="grid lg:grid-cols-[42%_58%] min-h-160 lg:min-h-190">
 
     <!-- LEFT: quote panel -->
     <div class="relative z-10 flex flex-col justify-between gap-10 px-5 sm:px-12 py-14 lg:py-16 min-w-0">
@@ -76,7 +76,7 @@ const gallery = [room, patio, sala, maloca].map((src, i) => ({ src, alt: tm.gall
     </div>
 
     <!-- RIGHT: photo gallery -->
-    <div class="relative min-h-[360px] sm:min-h-[460px] lg:min-h-0" data-reveal="scale" style="--delay:160ms">
+    <div class="relative min-h-90 sm:min-h-115 lg:min-h-0" data-reveal="scale" style="--delay:160ms">
       <div id="review-gallery" class="absolute inset-0" role="group" aria-label={t.a11y.gallery}>
         {gallery.map((g, i) => (
           <Image
