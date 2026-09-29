@@ -1,0 +1,78 @@
+---
+import { useTranslations } from '@/i18n';
+import type { Locale } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const s = t.home.story;
+---
+
+<section class="relative bg-white overflow-hidden">
+  <!-- Subtle ruled background -->
+  <div
+    class="absolute inset-0 opacity-[0.04] pointer-events-none"
+    style="background-image:repeating-linear-gradient(0deg,#44403c 0px,#44403c 1px,transparent 1px,transparent 64px);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 py-24 lg:py-36">
+    <div class="flex items-center gap-3 mb-14" data-reveal>
+      <span class="w-8 h-px bg-stone-300" aria-hidden="true"></span>
+      <span class="text-[0.62rem] tracking-[0.35em] uppercase text-stone-600">{s.eyebrow}</span>
+    </div>
+
+    <div class="grid lg:grid-cols-[1fr_380px] gap-12 lg:gap-20 items-end">
+      <div class="min-w-0">
+        <h2
+          class="story-headline font-heading font-semibold leading-none text-stone-900 text-balance"
+          style="font-size:clamp(2.5rem,8vw,6.5rem)"
+          data-reveal
+        >
+          <span class="story-line block overflow-hidden"><span class="story-word inline-block">{s.line1}</span></span>
+          <span class="story-line block overflow-hidden"><span class="story-word inline-block text-jaguar-600">{s.line2}</span></span>
+          <span class="story-line block overflow-hidden"><span class="story-word inline-block">{s.line3}</span></span>
+        </h2>
+        <p class="mt-8 text-lg sm:text-xl font-heading text-stone-600 italic" data-reveal style="--delay:200ms">
+          — {s.pull}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-8 min-w-0" data-reveal style="--delay:280ms">
+        <p class="text-stone-700 text-base leading-[1.8] font-light">{s.body1}</p>
+        <p class="text-stone-600 text-sm leading-[1.8] font-light">{s.body2}</p>
+
+        <dl class="grid grid-cols-1 min-[400px]:grid-cols-3 gap-5 min-[400px]:gap-4 pt-4 border-t border-stone-200">
+          {s.stats.map(({ n, l }) => (
+            <div class="flex flex-row-reverse min-[400px]:flex-col-reverse items-baseline min-[400px]:items-start justify-between min-[400px]:justify-start gap-3 min-[400px]:gap-1 min-w-0">
+              <dt class="text-[0.62rem] uppercase tracking-[0.15em] text-stone-600 leading-snug text-right min-[400px]:text-left">{l}</dt>
+              <dd class="font-heading text-2xl font-semibold text-stone-800">{n}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <div class="mt-20 lg:mt-28 border-t border-stone-100 pt-10" data-reveal style="--delay:360ms">
+      <p class="font-heading text-2xl sm:text-3xl lg:text-4xl font-semibold text-stone-300 text-center leading-snug select-none" aria-hidden="true">
+        &ldquo;{s.pull}&rdquo;
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Kinetic headline: only when JS is active and motion is allowed; otherwise fully visible. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .story-headline .story-word {
+      transform: translateY(110%);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.js .story-headline .story-line:nth-child(2) .story-word { transition-delay: 0.1s; }
+    html.js .story-headline .story-line:nth-child(3) .story-word { transition-delay: 0.2s; }
+    html.js .story-headline.is-visible .story-word { transform: translateY(0); }
+  }
+</style>

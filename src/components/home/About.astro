@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import { useTranslations } from '@/i18n';
+import type { Locale } from '@/i18n/utils';
+import { SOCIAL, SECTION_IDS } from '@/config/site';
+import patio1 from '@/assets/images/patio1.jpg';
+import patio2 from '@/assets/images/patio2.jpg';
+import patio3 from '@/assets/images/patio3.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const socials = [
+  { href: SOCIAL.facebook, label: t.a11y.facebook, icon: 'facebook' },
+  { href: SOCIAL.instagram, label: t.a11y.instagram, icon: 'instagram' },
+  { href: SOCIAL.googleReviews, label: t.a11y.googleReviews, icon: 'google' },
+] as const;
+---
+
+<section id={SECTION_IDS[locale].about} class="bg-[#f7f5f1] px-5 sm:px-10 lg:px-16 py-20 sm:py-28 overflow-hidden scroll-mt-20">
+  <div class="w-full max-w-7xl mx-auto grid lg:grid-cols-[1fr_auto_1fr] gap-12 xl:gap-20 items-center">
+
+    <!-- LEFT: text -->
+    <div class="flex flex-col gap-7 min-w-0" data-reveal style="--delay:0ms">
+      <span class="inline-flex items-center gap-2 text-[0.65rem] tracking-[0.3em] uppercase text-stone-600 font-medium">
+        <span class="w-5 h-px bg-stone-400" aria-hidden="true"></span>
+        {t.home.about.label}
+      </span>
+      <h2 class="font-heading text-3xl sm:text-5xl lg:text-[3.2rem] leading-[1.1] font-semibold text-stone-900 text-balance">
+        {t.home.about.headline}
+      </h2>
+      <p class="text-stone-600 text-base sm:text-lg leading-relaxed font-light max-w-sm">
+        {t.home.about.lead}
+      </p>
+      <div class="flex items-center gap-3" aria-hidden="true">
+        <div class="w-8 h-px bg-jaguar-400"></div>
+        <div class="w-2 h-2 rounded-full bg-jaguar-400 opacity-60"></div>
+      </div>
+      <p class="text-stone-600 text-sm font-light italic">{t.home.about.fine}</p>
+    </div>
+
+    <!-- CENTER: stacked image cards -->
+    <div class="mx-auto lg:mx-0" data-reveal="scale" style="--delay:120ms">
+      <div class="home-card-stack relative w-[240px] sm:w-[300px] h-[330px] sm:h-[400px]">
+        <div class="hcard hcard-3 absolute inset-0 rounded-[28px] overflow-hidden bg-stone-200 shadow-xl">
+          <Image src={patio1} alt="" widths={[320, 640]} sizes="300px" width={600} height={800} fit="cover" quality={60} format="webp" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-50" aria-hidden="true" />
+        </div>
+        <div class="hcard hcard-2 absolute inset-0 rounded-[28px] overflow-hidden bg-stone-100 shadow-2xl">
+          <Image src={patio2} alt="" widths={[320, 640]} sizes="300px" width={600} height={800} fit="cover" quality={60} format="webp" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-70" aria-hidden="true" />
+        </div>
+        <div class="hcard hcard-1 absolute inset-0 rounded-[28px] overflow-hidden shadow-2xl bg-white">
+          <Image src={patio3} alt={t.home.about.cardAlt} widths={[320, 640]} sizes="300px" width={600} height={800} fit="cover" quality={72} format="webp" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+          <div class="absolute inset-x-0 bottom-0 px-5 py-4 bg-[linear-gradient(to_top,rgba(10,14,10,.78)_0%,transparent_100%)]">
+            <p class="text-white text-sm font-medium leading-tight">{t.home.about.cardCaption}</p>
+            <p class="text-white/80 text-[0.65rem] mt-0.5">{t.home.about.cardSub}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: tags + text + connect -->
+    <div class="flex flex-col gap-7 min-w-0" data-reveal style="--delay:240ms">
+      <ul class="flex flex-wrap gap-2">
+        {t.home.about.tags.map((tag) => (
+          <li class="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-stone-700 text-[0.68rem] tracking-wide shadow-xs">
+            {tag}
+          </li>
+        ))}
+      </ul>
+      <p class="text-stone-600 text-base leading-relaxed font-light">{t.home.about.sideText}</p>
+      <div class="w-full h-px bg-stone-200" aria-hidden="true"></div>
+      <div>
+        <p class="text-[0.65rem] tracking-[0.25em] uppercase text-stone-600 mb-4">{t.home.about.connect}</p>
+        <ul class="flex items-center gap-3">
+          {socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${s.label} ${t.a11y.externalLink}`}
+                class="home-connect-icon w-10 h-10 rounded-full bg-white border border-stone-200 shadow-xs flex items-center justify-center hover:border-jaguar-300 hover:shadow-md"
+              >
+                {s.icon === 'facebook' && (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true">
+                    <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                  </svg>
+                )}
+                {s.icon === 'instagram' && (
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+                        <stop offset="0%" stop-color="#fdf497"/>
+                        <stop offset="5%" stop-color="#fdf497"/>
+                        <stop offset="45%" stop-color="#fd5949"/>
+                        <stop offset="60%" stop-color="#d6249f"/>
+                        <stop offset="90%" stop-color="#285AEB"/>
+                      </radialGradient>
+                    </defs>
+                    <path fill="url(#ig-grad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.336 3.608 1.311.975.975 1.249 2.242 1.311 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.336 2.633-1.311 3.608-.975.975-2.242 1.249-3.608 1.311-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.336-3.608-1.311-.975-.975-1.249-2.242-1.311-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.336-2.633 1.311-3.608.975-.975 2.242-1.249 3.608-1.311C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.014 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.986 8.741 24 12 24s3.668-.014 4.948-.072c1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038C23.986 15.668 24 15.259 24 12s-.014-3.668-.072-4.948c-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                  </svg>
+                )}
+                {s.icon === 'google' && (
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.84z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+                  </svg>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hcard-3 { transform: rotate(6deg) translate(16px, 8px); }
+  .hcard-2 { transform: rotate(3deg) translate(8px, 4px); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hcard { transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease; }
+    .home-card-stack:hover .hcard-3 { transform: rotate(8deg) translate(20px, 10px); }
+    .home-card-stack:hover .hcard-2 { transform: rotate(4deg) translate(10px, 5px); }
+    .home-card-stack:hover .hcard-1 { transform: rotate(-1deg) scale(1.02); box-shadow: 0 32px 64px rgba(0, 0, 0, 0.22); }
+
+    .home-connect-icon { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    .home-connect-icon:hover { transform: translateY(-2px); }
+  }
+</style>

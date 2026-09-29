@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import { useTranslations } from '@/i18n';
+import type { Locale } from '@/i18n/utils';
+import { bookingUrl, SOCIAL, SECTION_IDS } from '@/config/site';
+import heroImg from '@/assets/images/hero.webp';
+import previewImg from '@/assets/images/habitacion-1.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const booking = bookingUrl(locale);
+const roomsHref = `#${SECTION_IDS[locale].rooms}`;
+
+const reviewAvatars = [
+  '/images/reviews/diego-reuch-borbor.webp',
+  '/images/reviews/stella-palomares.webp',
+  '/images/reviews/victor-alfonso-vazquez-zapata.webp',
+];
+---
+
+<section id="hero" class="relative min-h-svh flex flex-col overflow-hidden bg-[#0a100c]">
+  <!-- Background image (slight scale for parallax room) -->
+  <div id="hero-bg" class="absolute inset-0 will-change-transform">
+    <Image
+      src={heroImg}
+      alt={t.home.hero.heroAlt}
+      widths={[640, 960, 1280, 1600, 1920]}
+      sizes="100vw"
+      quality={70}
+      format="webp"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="w-full h-full object-cover object-center"
+    />
+  </div>
+
+  <!-- Left-heavy gradient overlay -->
+  <div
+    class="absolute inset-0 pointer-events-none bg-[linear-gradient(105deg,rgba(10,16,12,.93)_0%,rgba(10,16,12,.84)_40%,rgba(10,16,12,.58)_70%,rgba(10,16,12,.28)_100%)]"
+    aria-hidden="true"
+  ></div>
+  <!-- Bottom vignette -->
+  <div
+    class="absolute inset-x-0 bottom-0 h-40 pointer-events-none bg-[linear-gradient(to_top,rgba(10,16,12,.70)_0%,transparent_100%)]"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Spacer clears the fixed nav height -->
+  <div class="h-16 sm:h-[68px]" aria-hidden="true"></div>
+
+  <!-- Main content -->
+  <div class="relative z-20 flex-1 flex items-center px-5 sm:px-10 lg:px-16 py-10">
+    <div class="w-full max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+
+      <!-- LEFT: copy + CTAs + review card -->
+      <div class="flex flex-col gap-6 sm:gap-7 max-w-xl min-w-0">
+        <p class="flex items-center gap-3 text-[0.62rem] uppercase tracking-[0.35em] text-jaguar-300 font-bold">
+          <span class="w-6 h-px bg-jaguar-400 shrink-0" aria-hidden="true"></span>
+          {t.home.hero.location}
+        </p>
+
+        <h1 class="font-heading text-[2rem] sm:text-4xl lg:text-5xl xl:text-[3.4rem] font-semibold leading-[1.1] text-white text-balance">
+          {t.home.hero.tagline}
+        </h1>
+
+        <div class="w-10 h-px bg-jaguar-400" aria-hidden="true"></div>
+
+        <p class="text-white/90 text-sm sm:text-base leading-relaxed font-light max-w-sm">
+          {t.home.hero.subtext}
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={booking}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-jaguar-600 text-white text-[0.72rem] tracking-widest uppercase font-semibold hover:bg-jaguar-700 transition-colors duration-300 shadow-xl shadow-black/30"
+          >
+            {t.home.hero.ctaBooking}
+            <span class="sr-only"> {t.a11y.externalLink}</span>
+            <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href={roomsHref}
+            class="inline-flex items-center px-7 py-3.5 rounded-full border border-white/40 text-white text-[0.72rem] tracking-widest uppercase font-medium hover:bg-white/10 hover:border-white/60 transition-colors duration-300 backdrop-blur-xs"
+          >
+            {t.home.hero.cta}
+          </a>
+        </div>
+
+        <!-- Google reviews card -->
+        <a
+          href={SOCIAL.googleReviews}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group w-fit max-w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 hover:bg-white/15 hover:border-white/25 transition-colors duration-300"
+        >
+          <div class="flex -space-x-2 shrink-0" aria-hidden="true">
+            {reviewAvatars.map((src) => (
+              <div class="w-7 h-7 rounded-full ring-2 ring-white/20 overflow-hidden bg-jungle-800">
+                <img src={src} alt="" width="64" height="64" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+              </div>
+            ))}
+          </div>
+          <div class="min-w-0">
+            <p class="text-white text-xs font-medium leading-tight">{t.home.hero.reviewsTitle}</p>
+            <p class="text-white/80 group-hover:text-white text-[0.68rem] mt-0.5 transition-colors">
+              {t.home.hero.reviewLink} ↗<span class="sr-only"> {t.a11y.externalLink}</span>
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- RIGHT: preview card + verified features (desktop only) -->
+      <div class="hidden lg:flex flex-col items-end gap-5">
+        <div class="relative w-72 xl:w-80 rounded-3xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/15 shadow-2xl shadow-black/50">
+          <div class="aspect-[4/3] overflow-hidden">
+            <Image
+              src={previewImg}
+              alt={t.home.hero.previewAlt}
+              widths={[320, 640]}
+              sizes="20rem"
+              width={640}
+              height={480}
+              fit="cover"
+              quality={72}
+              format="webp"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="flex items-center justify-between gap-3 px-4 py-3">
+            <div>
+              <p class="text-white text-xs font-medium leading-tight">{t.home.hero.previewLabel}</p>
+              <p class="text-white/80 text-[0.62rem] mt-0.5">{t.home.hero.previewSub}</p>
+            </div>
+            <a
+              href={booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 rounded-full bg-jaguar-600 text-white text-[0.6rem] tracking-widest uppercase font-semibold hover:bg-jaguar-700 transition-colors"
+            >
+              {t.nav.booking}
+              <span class="sr-only"> {t.a11y.externalLink}</span>
+            </a>
+          </div>
+        </div>
+
+        <dl class="flex items-stretch w-72 xl:w-80 px-6 py-4 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/15 shadow-xl shadow-black/30">
+          <div class="flex-1 flex flex-col-reverse text-center border-r border-white/10 pr-6">
+            <dt class="text-white/85 text-[0.6rem] uppercase tracking-widest mt-0.5">{t.home.hero.feature1Label}</dt>
+            <dd class="font-heading text-xl text-jaguar-300 font-semibold">{t.home.hero.feature1Value}</dd>
+          </div>
+          <div class="flex-1 flex flex-col-reverse text-center pl-6">
+            <dt class="text-white/85 text-[0.6rem] uppercase tracking-widest mt-0.5">{t.home.hero.feature2Label}</dt>
+            <dd class="font-heading text-xl text-jaguar-300 font-semibold">{t.home.hero.feature2Value}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <div class="relative z-20 flex flex-col items-center pb-8 gap-2" aria-hidden="true">
+    <span class="text-[0.58rem] uppercase tracking-[0.3em] text-white/50">{t.a11y.scrollCue}</span>
+    <div class="w-px h-8 bg-linear-to-b from-white/40 to-transparent"></div>
+  </div>
+</section>
+
+<script>
+  // Subtle parallax on the hero background — motion-preference aware.
+  const heroBg = document.getElementById('hero-bg');
+  if (heroBg && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < window.innerHeight) heroBg.style.transform = `translateY(${y * 0.25}px)`;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

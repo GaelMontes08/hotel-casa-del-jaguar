@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import { useTranslations } from '@/i18n';
+import type { Locale } from '@/i18n/utils';
+import { SOCIAL, SECTION_IDS } from '@/config/site';
+import room from '@/assets/images/habitacion-4.jpg';
+import patio from '@/assets/images/patio3.jpg';
+import sala from '@/assets/images/sala.jpg';
+import maloca from '@/assets/images/maloca.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const tm = t.home.testimonials;
+
+const gallery = [room, patio, sala, maloca].map((src, i) => ({ src, alt: tm.gallery[i].alt }));
+---
+
+<section id={SECTION_IDS[locale].reviews} class="relative overflow-hidden bg-[#0d1410] scroll-mt-20">
+  <div class="grid lg:grid-cols-[42%_58%] min-h-[640px] lg:min-h-[760px]">
+
+    <!-- LEFT: quote panel -->
+    <div class="relative z-10 flex flex-col justify-between gap-10 px-5 sm:px-12 py-14 lg:py-16 min-w-0">
+      <div class="flex flex-col gap-4" data-reveal>
+        <span class="inline-flex items-center gap-2 text-[0.65rem] tracking-[0.3em] uppercase text-jaguar-300 font-medium">
+          <span class="w-5 h-px bg-jaguar-400" aria-hidden="true"></span>
+          {tm.eyebrow}
+        </span>
+        <h2 class="font-heading text-3xl sm:text-4xl xl:text-5xl leading-[1.1] font-semibold text-white text-balance">
+          {tm.headline}
+        </h2>
+      </div>
+
+      <figure class="flex flex-col gap-6" data-reveal style="--delay:120ms">
+        <blockquote class="relative pl-6 border-l-2 border-jaguar-500">
+          <p class="font-heading text-xl sm:text-2xl leading-snug text-white">{tm.featuredTitle}</p>
+          <p class="mt-4 text-white/80 text-sm sm:text-base leading-relaxed font-light">{tm.featuredBody}</p>
+        </blockquote>
+        <figcaption class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-jaguar-600 text-white font-heading font-semibold flex items-center justify-center shrink-0" aria-hidden="true">
+            {tm.authorName.charAt(0)}
+          </span>
+          <div class="min-w-0">
+            <p class="text-white text-sm font-medium">{tm.authorName}</p>
+            <p class="text-white/70 text-xs">{tm.authorSub}</p>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div class="flex flex-col gap-5" data-reveal style="--delay:200ms">
+        <ul class="flex flex-wrap gap-2">
+          {tm.tags.map((tag) => (
+            <li class="px-3 py-1.5 rounded-full border border-white/20 bg-white/5 text-white/85 text-[0.68rem] tracking-wide">{tag}</li>
+          ))}
+        </ul>
+        <a
+          href={SOCIAL.googleReviews}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex w-fit items-center gap-3 px-4 py-2.5 rounded-full bg-white text-stone-900 text-xs font-medium hover:bg-jaguar-50 transition-colors"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+          </svg>
+          {tm.googleBadge}
+          <span class="sr-only"> {t.a11y.externalLink}</span>
+          <span class="text-stone-500 group-hover:text-stone-900 transition-colors" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: photo gallery -->
+    <div class="relative min-h-[360px] sm:min-h-[460px] lg:min-h-0" data-reveal="scale" style="--delay:160ms">
+      <div id="review-gallery" class="absolute inset-0" role="group" aria-label={t.a11y.gallery}>
+        {gallery.map((g, i) => (
+          <Image
+            src={g.src}
+            alt={g.alt}
+            widths={[640, 960, 1280, 1600]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            width={1600}
+            height={1200}
+            fit="cover"
+            quality={70}
+            format="webp"
+            loading="lazy"
+            decoding="async"
+            data-gallery-image={i}
+            class:list={['absolute inset-0 w-full h-full object-cover transition-opacity duration-500', { hidden: i !== 0 }]}
+          />
+        ))}
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#0d1410_0%,rgba(13,20,16,.35)_25%,transparent_50%)] hidden lg:block pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(to_bottom,#0d1410_0%,transparent_100%)] lg:hidden pointer-events-none" aria-hidden="true"></div>
+      </div>
+
+      <!-- Thumbnails: static strip without JS; becomes interactive with JS -->
+      <ul id="review-thumbs" class="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 flex gap-2 z-10">
+        {gallery.map((g, i) => (
+          <li>
+            <button
+              type="button"
+              data-gallery-thumb={i}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              aria-label={`${t.a11y.showPhoto}: ${g.alt}`}
+              class="review-thumb block w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-2 border-white/30 aria-pressed:border-jaguar-400 hover:border-white/70 transition-colors bg-jungle-900 shadow-lg shadow-black/40"
+            >
+              <Image
+                src={g.src}
+                alt=""
+                widths={[112, 224]}
+                sizes="56px"
+                width={224}
+                height={224}
+                fit="cover"
+                quality={60}
+                format="webp"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Without JS, thumbnails are not interactive: hide them to avoid misleading controls. */
+  html:not(.js) #review-thumbs { display: none; }
+</style>
+
+<script>
+  const gallery = document.getElementById('review-gallery');
+  const thumbs = document.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]');
+  if (gallery && thumbs.length) {
+    const images = gallery.querySelectorAll<HTMLImageElement>('[data-gallery-image]');
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = btn.dataset.galleryThumb;
+        images.forEach((img) => img.classList.toggle('hidden', img.dataset.galleryImage !== idx));
+        thumbs.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      });
+    });
+  }
+</script>

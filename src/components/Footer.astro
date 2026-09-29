@@ -1,6 +1,7 @@
 ---
 import { useTranslations, localePath } from '@/i18n';
 import type { Locale } from '@/i18n/utils';
+import { CONTACT, PARTNERS, SITE_NAME, bookingUrl, NAV_SECTIONS, SECTION_IDS } from '@/config/site';
 
 interface Props {
   locale: Locale;
@@ -8,101 +9,96 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-
+const homeHref = localePath(locale, '/');
 const year = new Date().getFullYear();
 ---
 
 <footer class="bg-jungle-950 text-stone-300">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
     <!-- Brand -->
     <div>
-      <a href={localePath(locale, '/')} class="inline-block mb-3">
+      <a href={homeHref} class="inline-block mb-3 rounded-md" aria-label={t.a11y.homeLink}>
         <img
           src="/cj-hotel-logo-white.webp"
-          alt="Hotel Casa del Jaguar"
+          alt=""
           class="h-12 w-auto"
-          width="192"
-          height="48"
+          width="2047"
+          height="369"
           loading="lazy"
           decoding="async"
         />
       </a>
-      <p class="text-sm text-stone-400">Iquitos, Loreto, Perú</p>
+      <p class="text-sm text-stone-400">{t.footer.location}</p>
     </div>
 
-    <!-- Quick links -->
-    <nav aria-label="Footer navigation">
-      <p class="text-xs uppercase tracking-widest text-stone-500 mb-3">Links</p>
+    <!-- Section links -->
+    <nav aria-label={t.a11y.footerNav}>
+      <p class="text-xs uppercase tracking-widest text-stone-400 mb-3">{t.footer.links}</p>
       <ul class="space-y-2 text-sm">
-        <li><a href={localePath(locale, '/')} class="hover:text-white transition-colors">{t.nav.home}</a></li>
+        <li><a href={homeHref} class="hover:text-white transition-colors">{t.nav.home}</a></li>
+        {NAV_SECTIONS.map((key) => (
+          <li>
+            <a href={`${homeHref}#${SECTION_IDS[locale][key]}`} class="hover:text-white transition-colors">
+              {t.nav[key]}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
 
     <!-- Partners -->
     <div>
-      <p class="text-xs uppercase tracking-widest text-stone-500 mb-4">{t.footer.partners}</p>
+      <p class="text-xs uppercase tracking-widest text-stone-400 mb-4">{t.footer.partners}</p>
       <ul class="space-y-5">
-        <li>
-          <a
-            href="https://casadeljaguar.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block opacity-60 hover:opacity-100 transition-opacity"
-          >
-            <img
-              src="/images/partners/cj-holistic-logo-white.webp"
-              alt="Casa del Jaguar Holistic"
-              class="h-8 w-auto"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        </li>
-        <li>
-          <a
-            href="https://ayahuascaiquitos.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block opacity-60 hover:opacity-100 transition-opacity"
-          >
-            <img
-              src="/images/partners/cj-ayahuasca-logo-white.webp"
-              alt="Ayahuasca Iquitos"
-              class="h-8 w-auto"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        </li>
+        {PARTNERS.map((partner) => (
+          <li>
+            <a
+              href={partner.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block opacity-70 hover:opacity-100 transition-opacity rounded-md"
+            >
+              <img src={partner.logoLight} alt={partner.name} class="h-8 w-auto" loading="lazy" decoding="async" />
+              <span class="sr-only"> {t.a11y.externalLink}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
 
     <!-- Contact -->
     <div>
-      <p class="text-xs uppercase tracking-widest text-stone-500 mb-3">{t.contact.title}</p>
+      <p class="text-xs uppercase tracking-widest text-stone-400 mb-3">{t.footer.contact}</p>
       <ul class="space-y-2 text-sm">
         <li>
-          <a href="mailto:casadeljaguar454@gmail.com" class="hover:text-white transition-colors">
-            casadeljaguar454@gmail.com
+          <a href={`mailto:${CONTACT.email}`} class="hover:text-white transition-colors break-all">
+            {CONTACT.email}
+          </a>
+        </li>
+        <li>
+          <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+            {CONTACT.phoneDisplay}
+            <span class="sr-only"> — WhatsApp {t.a11y.externalLink}</span>
           </a>
         </li>
         <li>
           <a
-            href="https://www.booking.com/hotel/pe/casa-del-jaguar-iquitos.es.html"
+            href={bookingUrl(locale)}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 mt-3 px-4 py-2 rounded-full bg-jaguar-600 text-white text-sm font-semibold hover:bg-jaguar-500 transition-colors"
+            class="inline-flex items-center gap-1 mt-3 px-4 py-2 rounded-full bg-jaguar-600 text-white text-sm font-semibold hover:bg-jaguar-700 transition-colors"
           >
             {t.nav.booking}
+            <span class="sr-only"> {t.a11y.externalLink}</span>
           </a>
         </li>
       </ul>
     </div>
   </div>
 
-  <div class="border-t border-stone-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
-      <p>© {year} Hotel Casa del Jaguar. {t.footer.rights}</p>
+  <div class="border-t border-jungle-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-400">
+      <p>© {year} {SITE_NAME}. {t.footer.rights}</p>
     </div>
   </div>
 </footer>

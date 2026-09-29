@@ -1,7 +1,8 @@
 ---
 import { useTranslations } from '@/i18n';
-import { localePath, BOOKING_URL } from '@/i18n/utils';
+import { localePath, altLocale } from '@/i18n/utils';
 import type { Locale } from '@/i18n/utils';
+import { bookingUrl, NAV_SECTIONS, SECTION_IDS } from '@/config/site';
 
 interface Props {
   locale: Locale;
@@ -17,128 +18,190 @@ interface Props {
 const { locale, canonicalPath, overlay = false } = Astro.props;
 const t = useTranslations(locale);
 
+const other = altLocale(locale);
+const altHref = localePath(other, canonicalPath);
+const homeHref = localePath(locale, '/');
 
+const links = NAV_SECTIONS.map((key) => ({
+  key,
+  href: `${homeHref}#${SECTION_IDS[locale][key]}`,
+  label: t.nav[key],
+}));
 
-const altHref = locale === 'es' ? '/en/' : '/';
-const altLang = locale === 'es' ? 'en' : 'es';
+const textColor = overlay ? 'text-white/90 hover:text-white' : 'text-stone-700 hover:text-stone-950';
+const hoverBg = overlay ? 'hover:bg-white/15' : 'hover:bg-black/[0.06]';
 ---
 
-<nav
+<header
   id="site-nav"
   data-overlay={overlay ? 'true' : 'false'}
-  class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
-  aria-label="Main navigation"
+  class="fixed top-0 inset-x-0 z-50 transition-[background-color,box-shadow] duration-300"
 >
-  <div class="flex items-center justify-between gap-4 px-6 sm:px-10 lg:px-14 py-3.5">
+  <nav aria-label={t.a11y.mainNav} class="flex items-center justify-between gap-3 px-4 sm:px-8 lg:px-14 py-3">
 
     <!-- Logo -->
-    <a href={localePath(locale, '/')} class="shrink-0" aria-label="Casa del Jaguar — Home">
-      {overlay
-        ? <img src="/cj-hotel-logo-white.webp" alt="Hotel Casa del Jaguar" class="h-8 w-auto" width="148" height="36" loading="eager" decoding="async" />
-        : <img src="/cj-hotel-logo-black.webp" alt="Hotel Casa del Jaguar" class="h-8 w-auto" width="148" height="36" loading="eager" decoding="async" />
-      }
+    <a href={homeHref} class="shrink-0 rounded-md" aria-label={t.a11y.homeLink}>
+      <img
+        src={overlay ? '/cj-hotel-logo-white.webp' : '/cj-hotel-logo-black.webp'}
+        alt=""
+        class="h-7 sm:h-8 w-auto"
+        width="2047"
+        height="369"
+        loading="eager"
+        decoding="async"
+      />
     </a>
 
-    <!-- Desktop links removed (single landing page) -->
-    <span id="nav-pill"></span>
+    <!-- Desktop section links -->
+    <ul id="nav-pill" class={`hidden lg:flex items-center gap-1 px-2 py-1 rounded-full text-[0.7rem] uppercase tracking-[0.14em] font-medium ${textColor}`}>
+      {links.map((link) => (
+        <li>
+          <a href={link.href} class={`inline-block px-3 py-1.5 rounded-full transition-colors ${hoverBg}`}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
 
-    <!-- Right: lang switch + hamburger -->
-    <div class="flex items-center gap-3">
+    <!-- Right: booking (≥md) + lang switch (all sizes) + hamburger (<lg) -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <a
+        href={bookingUrl(locale)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden md:inline-flex items-center px-4 py-2 rounded-full bg-jaguar-600 text-white text-[0.68rem] uppercase tracking-[0.14em] font-semibold hover:bg-jaguar-700 transition-colors"
+      >
+        {t.nav.booking}
+        <span class="sr-only"> {t.a11y.externalLink}</span>
+      </a>
+
       <a
         href={altHref}
-        hreflang={altLang}
-        title={t.nav.langSwitch}
-        class={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[0.68rem] font-medium tracking-wide transition-all duration-200 ${overlay ? 'text-white/90 hover:bg-white/15 hover:text-white' : 'text-stone-600 hover:bg-black/[0.06] hover:text-stone-900'}`}
+        hreflang={other}
+        lang={other}
+        aria-label={t.nav.langSwitchLabel}
+        class={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[0.7rem] font-semibold tracking-wide transition-colors ${textColor} ${hoverBg}`}
       >
-        <img
-          src={`https://flagcdn.com/20x15/${locale === 'es' ? 'us' : 'pe'}.png`}
-          srcset={`https://flagcdn.com/40x30/${locale === 'es' ? 'us' : 'pe'}.png 2x`}
-          width="20"
-          height="15"
-          alt={altLang.toUpperCase()}
-          class="rounded-[2px] shadow-sm"
-        />
-        <span class="uppercase">{altLang}</span>
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.4 3.75-5.4 3.75-9S14.5 5.4 12 3m0 18c-2.5-2.4-3.75-5.4-3.75-9S9.5 5.4 12 3M3.6 9h16.8M3.6 15h16.8" />
+        </svg>
+        <span class="uppercase">{other}</span>
+        <span class="sr-only">— {t.nav.langSwitch}</span>
       </a>
+
       <button
         id="nav-menu-btn"
-        class={`md:hidden p-2 rounded-full transition-colors ${overlay ? 'text-white hover:bg-white/15' : 'text-stone-600 hover:bg-black/[0.06]'}`}
-        aria-label="Toggle menu"
+        type="button"
+        class={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors ${textColor} ${hoverBg}`}
+        aria-label={t.a11y.openMenu}
+        data-label-open={t.a11y.openMenu}
+        data-label-close={t.a11y.closeMenu}
         aria-expanded="false"
         aria-controls="nav-mobile-menu"
       >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+        <svg class="nav-icon-open w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="nav-icon-close w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 6l12 12M6 18L18 6" />
         </svg>
       </button>
     </div>
+  </nav>
 
+  <!-- Mobile / tablet menu -->
+  <div id="nav-mobile-menu" class="lg:hidden hidden mx-4 sm:mx-8 mb-4 rounded-3xl overflow-hidden">
+    <nav aria-label={t.a11y.sectionNav} class="px-5 pt-4 pb-5">
+      <ul class="flex flex-col divide-y divide-current/10">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} class="nav-mobile-link flex items-center justify-between py-3.5 text-base font-medium">
+              {link.label}
+              <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-5 flex flex-col sm:flex-row gap-3">
+        <a
+          href={bookingUrl(locale)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-jaguar-600 text-white text-xs uppercase tracking-[0.14em] font-semibold hover:bg-jaguar-700 transition-colors"
+        >
+          {t.nav.booking}
+          <span class="sr-only"> {t.a11y.externalLink}</span>
+        </a>
+        <a
+          href={altHref}
+          hreflang={other}
+          lang={other}
+          class="nav-mobile-lang inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border text-xs uppercase tracking-[0.14em] font-semibold transition-colors"
+        >
+          {t.nav.langSwitch}
+        </a>
+      </div>
+    </nav>
   </div>
-
-  <!-- Mobile dropdown removed (single landing page) -->
-  <div id="nav-mobile-menu" class="hidden"></div>
-
-</nav>
+</header>
 
 <style>
-  /* ─────────────────────────────────────────────────────────
-     INNER PAGES (overlay=false)
-     Always show a clean light-glass bar
-  ───────────────────────────────────────────────────────── */
+  /* Without JS the menu toggle cannot work; hide it (footer navigation and the
+     always-visible language switch remain available). */
+  html:not(.js) #nav-menu-btn { display: none; }
+
+  /* ── Inner pages: always a light glass bar ── */
   #site-nav[data-overlay="false"] {
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(20px) saturate(1.6);
     -webkit-backdrop-filter: blur(20px) saturate(1.6);
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.07);
   }
-
   #site-nav[data-overlay="false"] #nav-mobile-menu {
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.96);
+    color: #1c1917;
     border: 1px solid rgba(0, 0, 0, 0.07);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+  #site-nav[data-overlay="false"] .nav-mobile-lang {
+    border-color: rgba(0, 0, 0, 0.15);
+    color: #1c1917;
   }
 
-  /* ─────────────────────────────────────────────────────────
-     HOME PAGE (overlay=true) — AT TOP
-     Only the centre pill has the glass effect
-  ───────────────────────────────────────────────────────── */
+  /* ── Home (overlay): transparent at top, centre pill has glass ── */
   #site-nav[data-overlay="true"] #nav-pill {
-    background: rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(32px) saturate(1.6);
     -webkit-backdrop-filter: blur(32px) saturate(1.6);
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow:
       0 8px 32px rgba(0, 0, 0, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
-
   #site-nav[data-overlay="true"] #nav-mobile-menu {
-    background: rgba(10, 16, 12, 0.80);
+    background: rgba(10, 16, 12, 0.94);
+    color: #fff;
     backdrop-filter: blur(32px) saturate(1.5);
     -webkit-backdrop-filter: blur(32px) saturate(1.5);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+  }
+  #site-nav[data-overlay="true"] .nav-mobile-lang {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
   }
 
-  /* ─────────────────────────────────────────────────────────
-     HOME PAGE (overlay=true) — SCROLLED
-     Glass border expands from pill to the full nav bar
-  ───────────────────────────────────────────────────────── */
-  #site-nav[data-overlay="true"][data-scrolled] {
-    background: rgba(10, 16, 12, 0.82);
+  /* ── Home (overlay): scrolled or menu open → full-width dark glass ── */
+  #site-nav[data-overlay="true"][data-scrolled],
+  #site-nav[data-overlay="true"][data-menu-open] {
+    background: rgba(10, 16, 12, 0.86);
     backdrop-filter: blur(28px) saturate(1.6);
     -webkit-backdrop-filter: blur(28px) saturate(1.6);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow:
-      0 4px 24px rgba(0, 0, 0, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
   }
-
-  /* Pill loses its own glass once the full nav has glass */
-  #site-nav[data-overlay="false"] #nav-pill,
   #site-nav[data-overlay="true"][data-scrolled] #nav-pill {
     background: transparent;
     backdrop-filter: none;
@@ -150,25 +213,53 @@ const altLang = locale === 'es' ? 'en' : 'es';
 
 <script>
   const nav = document.getElementById('site-nav');
+  const menuBtn = document.getElementById('nav-menu-btn');
+  const mobileMenu = document.getElementById('nav-mobile-menu');
 
-  // On home (overlay=true): toggle data-scrolled as user scrolls
+  // Home (overlay): toggle data-scrolled as the user scrolls.
   if (nav?.dataset.overlay === 'true') {
     const update = () => {
-      if (window.scrollY > 60) {
-        nav.dataset.scrolled = '';
-      } else {
-        delete nav.dataset.scrolled;
-      }
+      if (window.scrollY > 60) nav.dataset.scrolled = '';
+      else delete nav.dataset.scrolled;
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
   }
 
-  // Mobile menu toggle
-  const menuBtn  = document.getElementById('nav-menu-btn');
-  const mobileMenu = document.getElementById('nav-mobile-menu');
-  menuBtn?.addEventListener('click', () => {
-    const isOpen = mobileMenu?.classList.toggle('hidden') === false;
-    menuBtn.setAttribute('aria-expanded', String(isOpen));
-  });
+  if (nav && menuBtn && mobileMenu) {
+    const iconOpen = menuBtn.querySelector('.nav-icon-open');
+    const iconClose = menuBtn.querySelector('.nav-icon-close');
+
+    const setOpen = (open: boolean) => {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', (open ? menuBtn.dataset.labelClose : menuBtn.dataset.labelOpen) ?? '');
+      iconOpen?.classList.toggle('hidden', open);
+      iconClose?.classList.toggle('hidden', !open);
+      if (open) nav.dataset.menuOpen = '';
+      else delete nav.dataset.menuOpen;
+    };
+
+    menuBtn.addEventListener('click', () => {
+      setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Close after choosing a section so the target is visible.
+    mobileMenu.querySelectorAll<HTMLAnchorElement>('.nav-mobile-link').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        menuBtn.focus();
+      }
+    });
+
+    // Close when resizing up to the desktop layout.
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    desktop.addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
 </script>

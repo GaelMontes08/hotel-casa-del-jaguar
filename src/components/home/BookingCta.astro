@@ -1,0 +1,32 @@
+---
+import { useTranslations } from '@/i18n';
+import type { Locale } from '@/i18n/utils';
+import { bookingUrl } from '@/config/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="py-24 px-5 bg-jungle-950">
+  <div class="max-w-2xl mx-auto text-center">
+    <p class="text-[0.62rem] uppercase tracking-[0.3em] text-jaguar-400 mb-5">{t.booking.title}</p>
+    <h2 class="font-heading text-3xl sm:text-4xl font-semibold text-white mb-4 text-balance">{t.booking.subtitle}</h2>
+    <p class="text-jungle-300 text-sm mb-10 font-light">{t.booking.body}</p>
+    <a
+      href={bookingUrl(locale)}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 px-10 py-4 rounded-full bg-jaguar-600 text-white font-medium tracking-widest uppercase text-xs hover:bg-jaguar-700 transition-colors duration-300 shadow-xl shadow-black/30"
+    >
+      {t.booking.cta}
+      <span class="sr-only"> {t.a11y.externalLink}</span>
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+  </div>
+</section>

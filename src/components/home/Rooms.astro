@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import { useTranslations } from '@/i18n';
+import type { Locale } from '@/i18n/utils';
+import { bookingUrl, SECTION_IDS } from '@/config/site';
+import room2 from '@/assets/images/habitacion-2.jpg';
+import room3 from '@/assets/images/habitacion-3.jpg';
+import room1 from '@/assets/images/habitacion-1.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const r = t.home.rooms;
+
+const photos = [
+  { src: room2, alt: r.photos[0], main: true },
+  { src: room3, alt: r.photos[1], main: false },
+  { src: room1, alt: r.photos[2], main: false },
+];
+
+const icons: Record<number, string> = {
+  0: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z',
+  1: 'M7 3a3 3 0 00-3 3v9h16v-1a5 5 0 00-5-5h-1V6a3 3 0 00-3-3H7zm0 2h4a1 1 0 011 1v3H6V6a1 1 0 011-1zm-3 12v1a3 3 0 003 3h10a3 3 0 003-3v-1H4z',
+  2: 'M4 5h16a2 2 0 012 2v5a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zm2 3v2h12V8H6zm1 9h2v3H7v-3zm4 0h2v3h-2v-3zm4 0h2v3h-2v-3z',
+  3: 'M5 12h14a1 1 0 011 1 6 6 0 01-6 6H10a6 6 0 01-6-6 1 1 0 011-1zm-2 8h18v1H3v-1zM8 4c0 1-1 1.5-1 2.5S8 8 8 9m4-5c0 1-1 1.5-1 2.5S12 8 12 9m4-5c0 1-1 1.5-1 2.5S16 8 16 9',
+  4: 'M12 2a10 10 0 100 20 10 10 0 000-20zm0 2a8 8 0 110 16 8 8 0 010-16zm-1 3h2v5.4l3.5 2.1-1 1.7-4.5-2.7V7z',
+  5: 'M4.5 9.5a2 2 0 100-4 2 2 0 000 4zm5-3a2 2 0 100-4 2 2 0 000 4zm5 0a2 2 0 100-4 2 2 0 000 4zm5 3a2 2 0 100-4 2 2 0 000 4zM12 9c-3 0-6.5 3.2-6.5 6.5 0 1.9 1.3 3.5 3.2 3.5 1.1 0 1.9-.5 3.3-.5s2.2.5 3.3.5c1.9 0 3.2-1.6 3.2-3.5C18.5 12.2 15 9 12 9z',
+};
+---
+
+<section id={SECTION_IDS[locale].rooms} class="bg-white px-5 sm:px-10 lg:px-16 py-20 sm:py-28 scroll-mt-20 overflow-x-clip">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 items-center">
+
+      <!-- Copy + features -->
+      <div class="flex flex-col gap-7 min-w-0" data-reveal>
+        <span class="inline-flex items-center gap-2 text-[0.65rem] tracking-[0.3em] uppercase text-stone-600 font-medium">
+          <span class="w-5 h-px bg-stone-400" aria-hidden="true"></span>
+          {r.label}
+        </span>
+        <h2 class="font-heading text-3xl sm:text-5xl leading-[1.1] font-semibold text-stone-900 text-balance">
+          {r.headline}
+        </h2>
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed font-light max-w-lg">{r.body}</p>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 mt-2">
+          {r.features.map((f, i) => (
+            <li class="flex items-start gap-3.5">
+              <span class="shrink-0 w-10 h-10 rounded-full bg-jaguar-50 border border-jaguar-100 flex items-center justify-center text-jaguar-700" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d={icons[i]} /></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-stone-900 font-semibold text-sm">{f.title}</p>
+                <p class="text-stone-600 text-sm leading-relaxed">{f.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+          <a
+            href={bookingUrl(locale)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-jaguar-600 text-white text-[0.72rem] tracking-widest uppercase font-semibold hover:bg-jaguar-700 transition-colors shadow-lg shadow-jaguar-900/15"
+          >
+            {r.cta}
+            <span class="sr-only"> {t.a11y.externalLink}</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <p class="text-stone-600 text-xs">{r.note}</p>
+        </div>
+      </div>
+
+      <!-- Photos -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-4" data-reveal="right" style="--delay:120ms">
+        {photos.map((p) => (
+          <figure class={`${p.main ? 'col-span-2 aspect-[16/10]' : 'aspect-square'} overflow-hidden rounded-3xl bg-stone-100 shadow-lg`}>
+            <Image
+              src={p.src}
+              alt={p.alt}
+              widths={p.main ? [480, 768, 1024, 1400] : [320, 480, 700]}
+              sizes={p.main ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 1024px) 22vw, 50vw'}
+              width={p.main ? 1400 : 700}
+              height={p.main ? 875 : 700}
+              fit="cover"
+              quality={72}
+              format="webp"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            />
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

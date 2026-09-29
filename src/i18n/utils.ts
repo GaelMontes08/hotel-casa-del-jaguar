@@ -1,6 +1,3 @@
-export const BOOKING_URL =
-  'https://www.booking.com/hotel/pe/casa-del-jaguar-iquitos.es.html';
-
 export const LOCALES = ['es', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'es';

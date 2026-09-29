@@ -1,6 +1,7 @@
 # build output
 dist/
 .astro/
+.tmp-shots/
 
 # dependencies
 node_modules/
