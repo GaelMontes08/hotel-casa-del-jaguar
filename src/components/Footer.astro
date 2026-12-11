@@ -1,7 +1,7 @@
 ---
 import { useTranslations, localePath } from '@/i18n';
 import type { Locale } from '@/i18n/utils';
-import { CONTACT, PARTNERS, SITE_NAME, bookingUrl, NAV_SECTIONS, SECTION_IDS } from '@/config/site';
+import { CONTACT, PARTNERS, SITE_NAME, bookingUrl, partnerUrl, NAV_SECTIONS, SECTION_IDS } from '@/config/site';
 
 interface Props {
   locale: Locale;
@@ -53,7 +53,7 @@ const year = new Date().getFullYear();
         {PARTNERS.map((partner) => (
           <li>
             <a
-              href={partner.url}
+              href={partnerUrl(partner, locale)}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-block opacity-70 hover:opacity-100 transition-opacity rounded-md"

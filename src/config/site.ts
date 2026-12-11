@@ -30,10 +30,27 @@ export const SOCIAL = {
     'https://www.google.com/maps/place/Casa+del+Jaguar+-+Ayahuasca+Iquitos/@-3.7321527,-73.2714277,17z/data=!4m8!3m7!1s0x91ea1bda8aee0307:0xa55096b6dd3fe6eb!8m2!3d-3.7321581!4d-73.2688528!9m1!1b1!16s%2Fg%2F11y1x9q_z0?hl=es-419&entry=ttu&g_ep=EgoyMDI2MDQxMi4wIKXMDSoASAFQAw%3D%3D',
 } as const;
 
+/**
+ * Sister properties. The ceremonial retreat is Casa del Jaguar Ayahuasca
+ * Ceremonies (same owner and Iquitos property, its own site). Spanish pages
+ * use the default locale; English pages use /en/.
+ */
 export const PARTNERS = [
   { name: 'Casa del Jaguar Holistic', url: 'https://casadeljaguar.com', logoLight: '/images/partners/cj-holistic-logo-white.webp' },
-  { name: 'Ayahuasca Iquitos', url: 'https://ayahuascaiquitos.com', logoLight: '/images/partners/cj-ayahuasca-logo-white.webp' },
+  {
+    name: 'Casa del Jaguar Ayahuasca Ceremonies',
+    url: {
+      es: 'https://casadeljaguariquitos.com/',
+      en: 'https://casadeljaguariquitos.com/en/',
+    },
+    logoLight: '/images/partners/cj-ayahuasca-logo-white.webp',
+  },
 ] as const;
+
+/** Resolve a partner href, including destinations that differ by locale. */
+export function partnerUrl(partner: (typeof PARTNERS)[number], locale: Locale): string {
+  return typeof partner.url === 'string' ? partner.url : partner.url[locale];
+}
 
 /**
  * Booking.com property page. The property slug is fixed; only the language

@@ -171,6 +171,20 @@ for (const page of PAGES) {
       assert.doesNotMatch(html, /\/images\/HD\//);
     });
 
+    test('ayahuasca partner links to Casa del Jaguar Ayahuasca Ceremonies in the page language', () => {
+      const { html, root } = docs.get(page.locale);
+      assert.doesNotMatch(html, /ayahuascaiquitos\.(com|net)/i);
+      const expected =
+        page.locale === 'en' ? 'https://casadeljaguariquitos.com/en/' : 'https://casadeljaguariquitos.com/';
+      if (page.locale === 'es') {
+        assert.doesNotMatch(html, /casadeljaguariquitos\.com\/en\//);
+      }
+      const link = root.querySelector(`a[href="${expected}"]`);
+      assert.ok(link, `expected partner link ${expected}`);
+      assert.equal(link.querySelector('img')?.getAttribute('alt'), 'Casa del Jaguar Ayahuasca Ceremonies');
+      assert.match(link.getAttribute('rel') ?? '', /noopener/);
+    });
+
     test('booking links target the property on Booking.com in the page language', () => {
       const { root } = docs.get(page.locale);
       const links = root.querySelectorAll('a[href*="booking.com"]');
